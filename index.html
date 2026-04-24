@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>法森小館 L'Affection | 台中米其林推薦南法料理</title>
+    <meta name="description" content="法森小館 L'Affection 位於台中市西區，提供經典南法莊園風格的精緻法式料理。米其林餐盤推薦，適合紀念日、聚餐與慶祝。">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b31933",
+                        "secondary": "#8C2131",
+                        "gold": "#D4AF37",
+                        "bg-light": "#FDFBF7",
+                        "bg-dark": "#1a0f11",
+                        "text-main": "#3A2A18",
+                        "text-muted": "#6B5B4B",
+                        "border-gold": "#D8CFC0"
+                    },
+                    fontFamily: {
+                        "display": ["Cormorant Garamond", "serif"],
+                        "body": ["Noto Serif TC", "serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #3A2A18;
+            font-family: 'Noto Serif TC', serif;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #b31933;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 1px solid #D8CFC0;
+        }
+        .menu-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .input-elegant {
+            border: none;
+            border-bottom: 1px solid #D8CFC0;
+            background: transparent;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+            transition: border-color 0.3s ease;
+        }
+        .input-elegant:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: #b31933;
+            ring: 0;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #b31933; }
+        
+        .fade-in { animation: fadeIn 1.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-bg-light/90 backdrop-blur-sm border-b border-border-gold/30 px-6 py-4 transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="material-symbols-outlined text-primary text-3xl group-hover:rotate-12 transition-transform">restaurant</span>
+                <div class="flex flex-col">
+                    <span class="font-display text-2xl font-bold tracking-widest text-text-main">L'Affection</span>
+                    <span class="text-[10px] tracking-[0.3em] uppercase text-primary -mt-1 font-bold">法森小館</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-12 text-sm font-medium tracking-[0.15em] uppercase">
+                <a href="#story" class="nav-link text-text-main hover:text-primary">莊園故事</a>
+                <a href="#menu" class="nav-link text-text-main hover:text-primary">精緻菜單</a>
+                <a href="#location" class="nav-link text-text-main hover:text-primary">交通定位</a>
+                <a href="#reservation" class="bg-primary text-white px-8 py-2.5 rounded-sm hover:bg-secondary transition-colors shadow-lg">預約入席</a>
+            </div>
+            
+            <button class="md:hidden text-text-main">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full overflow-hidden">
+        <img src="file:///C:/Users/User/.gemini/antigravity/brain/96321555-38fb-4e2c-b694-77a87752aa24/laffection_exterior_1777001412173.png" 
+             alt="法森小館外觀" 
+             class="absolute inset-0 w-full h-full object-cover scale-105 animate-[zoomOut_20s_infinite_alternate]">
+        <div class="absolute inset-0 hero-gradient flex flex-col items-center justify-center text-white px-6">
+            <div class="fade-in text-center">
+                <p class="font-display italic text-2xl mb-4 tracking-widest opacity-90">Bienvenue à L'Affection</p>
+                <h1 class="font-display text-6xl md:text-8xl font-bold mb-8 tracking-[0.1em] uppercase">法森小館</h1>
+                <div class="w-24 h-px bg-white/50 mx-auto mb-8"></div>
+                <p class="font-body text-lg md:text-xl tracking-[0.2em] max-w-2xl mx-auto leading-relaxed opacity-90">
+                    經典南法莊園・歲月靜好的味覺盛宴<br>
+                    在優雅與隱密之間，尋回最純粹的法式感動
+                </p>
+                <a href="#reservation" class="mt-12 inline-block bg-transparent border border-white px-12 py-4 text-sm font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-bg-dark transition-all duration-500">
+                    預約入席
+                </a>
+            </div>
+        </div>
+        <a href="#story" class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 hover:text-white transition-colors animate-bounce">
+            <span class="material-symbols-outlined text-4xl">keyboard_double_arrow_down</span>
+        </a>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-24 md:py-32 px-6 bg-bg-light overflow-hidden">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 relative" data-aos="fade-right">
+                <div class="relative z-10 rounded-sm overflow-hidden shadow-2xl">
+                    <img src="file:///C:/Users/User/.gemini/antigravity/brain/96321555-38fb-4e2c-b694-77a87752aa24/laffection_interior_1777001557843.png" 
+                         alt="餐廳內裝" 
+                         class="w-full h-auto transform hover:scale-110 transition-transform duration-1000">
+                </div>
+                <div class="absolute -bottom-8 -right-8 w-64 h-64 border border-border-gold/50 -z-0"></div>
+                <div class="absolute -top-8 -left-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="lg:col-span-7 flex flex-col gap-8" data-aos="fade-left">
+                <div class="flex flex-col gap-2">
+                    <span class="text-primary font-bold tracking-[0.3em] uppercase text-sm">Notre Histoire</span>
+                    <h2 class="section-title text-4xl md:text-5xl text-text-main font-bold">莊園故事</h2>
+                </div>
+                
+                <div class="space-y-6 text-text-muted leading-[2] tracking-[0.05em] text-lg">
+                    <p class="drop-cap first-letter:text-5xl first-letter:font-bold first-letter:text-primary first-letter:mr-3 first-letter:float-left">
+                        從踏入大門那一刻起，我們希望您感受到的是歸家般的溫暖。法森小館遷至台中存中街新址後，致力於將南法莊園氛圍延伸至每個細節，透過優雅的庭院與細膩的款待，在您用餐前即感受到溫暖、奢華且隱密的法式風情。
+                    </p>
+                    <p>
+                        主廚遠赴法國學習正統廚藝，將普羅旺斯的陽光與蔚藍海岸的微風，巧妙揉合於每一道料理之中。我們堅持使用當季最優質的食材，不以繁複的技巧掩蓋食物的本味，而是以精準的火候與調味，喚醒食材靈魂深處的純粹。
+                    </p>
+                </div>
+                
+                <div class="mt-8 p-10 bg-white/50 border border-border-gold italic text-center rounded-sm relative">
+                    <span class="material-symbols-outlined text-primary text-5xl absolute -top-6 left-1/2 -translate-x-1/2 bg-bg-light px-4">format_quote</span>
+                    <p class="font-display text-2xl text-text-main leading-relaxed">
+                        "La cuisine est l'art de transformer instantanément en joie des produits chargés d'histoire."
+                    </p>
+                    <p class="mt-4 text-sm text-text-muted tracking-widest font-bold">— Chef L'Affection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 md:py-32 px-6 bg-[#F5F1E7]">
+        <div class="max-w-[1200px] mx-auto">
+            <div class="text-center mb-20">
+                <span class="text-primary font-bold tracking-[0.3em] uppercase text-sm">Le Menu</span>
+                <h2 class="section-title text-4xl md:text-5xl text-text-main font-bold mt-2">精緻菜單</h2>
+                <p class="text-text-muted mt-4 tracking-[0.2em]">午間套餐 $1,680 起 / 晚間套餐 $2,180 起</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Appetizers -->
+                <div class="space-y-8">
+                    <h3 class="font-display text-2xl text-primary border-b border-primary/20 pb-2">Entrées 開胃菜</h3>
+                    <div class="menu-card py-4 group">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-text-main">布根地蒜汁烤蝸牛</h4>
+                        </div>
+                        <p class="text-sm text-text-muted">經典香草大蒜奶油風味</p>
+                    </div>
+                    <div class="menu-card py-4 group">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-text-main">炙燒北海道帆立貝</h4>
+                        </div>
+                        <p class="text-sm text-text-muted">搭配時令蔬菜與海鮮風味醬汁</p>
+                    </div>
+                    <div class="menu-card py-4 group">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-text-main">法式酥皮鴨肝派</h4>
+                        </div>
+                        <p class="text-sm text-text-muted">慢燉野莓醬汁與新鮮無花果</p>
+                    </div>
+                </div>
+                
+                <!-- Mains -->
+                <div class="space-y-8">
+                    <h3 class="font-display text-2xl text-primary border-b border-primary/20 pb-2">Plats 主菜</h3>
+                    <div class="menu-card py-4 group">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-text-main">美國特級肋眼牛排</h4>
+                        </div>
+                        <p class="text-sm text-text-muted">炭烤香氣搭配波爾多紅酒醬</p>
+                    </div>
+                    <div class="menu-card py-4 group">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-text-main">炙烤安格斯菲力</h4>
+                        </div>
+                        <p class="text-sm text-text-muted">法森招牌，鮮嫩口感極致演繹</p>
+                    </div>
+                    <div class="menu-card py-4 group">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-text-main">法式油封鴨腿</h4>
+                        </div>
+                        <p class="text-sm text-text-muted">皮脆肉嫩，搭配南法雜菜煲</p>
+                    </div>
+                </div>
+                
+                <!-- Image & Dessert -->
+                <div class="space-y-8 flex flex-col justify-between">
+                    <div class="rounded-sm overflow-hidden shadow-lg aspect-square">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/96321555-38fb-4e2c-b694-77a87752aa24/laffection_signature_dish_1777001607364.png" 
+                             alt="精緻甜點" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl text-primary border-b border-primary/20 pb-2 mb-8">Desserts 甜點</h3>
+                        <div class="menu-card py-4 group">
+                            <h4 class="font-bold text-text-main">法芙娜巧克力舒芙蕾</h4>
+                            <p class="text-sm text-text-muted">現點現烤，濃郁流心口感</p>
+                        </div>
+                        <div class="menu-card py-4 group">
+                            <h4 class="font-bold text-text-main">溫熱蘋果千層酥派</h4>
+                            <p class="text-sm text-text-muted">焦糖蘋果與香草冰淇淋的完美交織</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-20 text-center">
+                <p class="text-text-muted italic mb-6">所有價格需另收 10% 服務費。菜單隨季節食材調整，請以現場提供為準。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-24 md:py-32 px-6 bg-white relative">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20">
+            <!-- Rules -->
+            <div class="lg:col-span-4 space-y-12">
+                <div>
+                    <span class="text-primary font-bold tracking-[0.3em] uppercase text-sm">Reservation</span>
+                    <h2 class="section-title text-4xl font-bold text-text-main mt-2">預約入席</h2>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-text-main border-l-2 border-primary pl-4">預約須知</h3>
+                        <ul class="text-text-muted space-y-4 text-[15px] leading-relaxed list-disc pl-5">
+                            <li>訂位保留 15 分鐘，逾時將取消。</li>
+                            <li>預訂需預付訂金 NT$1,000 / 人。</li>
+                            <li>取消或更改請於用餐 3 天前通知。</li>
+                            <li>請著優雅便服，避免背心、拖鞋。</li>
+                            <li>恕不接待 12 歲以下孩童。</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-text-main border-l-2 border-primary pl-4">營業時間</h3>
+                        <div class="text-text-muted text-[15px] leading-loose">
+                            午餐 Lunch: 11:30 - 15:00<br>
+                            晚餐 Dinner: 18:00 - 22:00<br>
+                            <span class="text-primary font-bold">(每週二公休)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form -->
+            <div class="lg:col-span-8 bg-bg-light p-8 md:p-16 border border-border-gold shadow-sm">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">用餐人數</label>
+                        <select class="input-elegant">
+                            <option>1 位</option>
+                            <option selected>2 位</option>
+                            <option>3 位</option>
+                            <option>4 位</option>
+                            <option>5 位以上 (請電話預約)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">用餐日期</label>
+                        <input type="date" class="input-elegant">
+                    </div>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">姓名</label>
+                        <input type="text" placeholder="您的姓名" class="input-elegant">
+                    </div>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">聯絡電話</label>
+                        <input type="tel" placeholder="09XX-XXX-XXX" class="input-elegant">
+                    </div>
+                    
+                    <div class="md:col-span-2 flex flex-col gap-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">用餐目的</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="purpose" checked class="text-primary focus:ring-primary border-border-gold">
+                                <span class="text-sm group-hover:text-primary transition-colors">純粹用餐</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="purpose" class="text-primary focus:ring-primary border-border-gold">
+                                <span class="text-sm group-hover:text-primary transition-colors">生日慶祝</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="purpose" class="text-primary focus:ring-primary border-border-gold">
+                                <span class="text-sm group-hover:text-primary transition-colors">紀念日</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-2 flex flex-col gap-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">備註事項</label>
+                        <textarea rows="3" placeholder="若有忌口食材請註明於此" class="input-elegant resize-none"></textarea>
+                    </div>
+                    
+                    <div class="md:col-span-2 pt-6">
+                        <button type="button" class="w-full bg-primary text-white py-4 tracking-[0.3em] font-bold hover:bg-secondary transition-all shadow-xl">
+                            送出預約 CONFIRM
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-24 md:py-32 px-6 bg-bg-dark text-white">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 space-y-10">
+                <div class="space-y-4">
+                    <span class="text-primary font-bold tracking-[0.3em] uppercase text-sm">Contact & Location</span>
+                    <h2 class="section-title text-4xl md:text-5xl font-bold">交通定位</h2>
+                    <p class="text-white/60 tracking-widest mt-6 leading-relaxed">
+                        我們位於台中市西區存中街，擁有幽靜的庭院與專屬空間，誠摯邀請您蒞臨。
+                    </p>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary">location_on</span>
+                        <div>
+                            <p class="font-bold text-lg mb-1">餐廳地址</p>
+                            <p class="text-white/70">台灣臺中市西區存中街22-1號</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary">call</span>
+                        <div>
+                            <p class="font-bold text-lg mb-1">聯絡電話</p>
+                            <p class="text-white/70">04 2372 1339</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary">directions_car</span>
+                        <div>
+                            <p class="font-bold text-lg mb-1">停車資訊</p>
+                            <p class="text-white/70">周邊設有多處公有與私有停車場，步行約 3-5 分鐘。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-7 h-[450px] rounded-sm overflow-hidden border border-white/10 shadow-2xl relative grayscale hover:grayscale-0 transition-all duration-1000">
+                <!-- Google Maps Embed -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3640.856271229265!2d120.6600189!3d24.141685199999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693db8a49c6b65%3A0x238015ee7137874a!2z5rOV5qOu6aSQ6buz!5e0!3m2!1szh-TW!2stw!4v1777002362172!5m2!1szh-TW!2stw" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-bg-dark border-t border-white/5 py-16 px-6 text-center">
+        <div class="max-w-[1200px] mx-auto flex flex-col items-center gap-12">
+            <div class="flex flex-col items-center gap-2">
+                <span class="font-display text-3xl font-bold tracking-[0.2em] text-white">L'Affection</span>
+                <span class="text-xs tracking-[0.4em] uppercase text-primary font-bold">法森小館</span>
+            </div>
+            
+            <div class="flex gap-8 text-white/40 text-sm tracking-widest">
+                <a href="#story" class="hover:text-primary transition-colors">Story</a>
+                <a href="#menu" class="hover:text-primary transition-colors">Menu</a>
+                <a href="#reservation" class="hover:text-primary transition-colors">Reserve</a>
+                <a href="#location" class="hover:text-primary transition-colors">Location</a>
+            </div>
+            
+            <div class="w-full h-px bg-white/5"></div>
+            
+            <p class="text-white/30 text-xs tracking-[0.2em]">
+                © 2024 L'Affection. All Rights Reserved. <br class="md:hidden"> 經典法式料理・匠心呈現
+            </p>
+        </div>
+    </footer>
+
+    <!-- AOS (Animate on Scroll) Simulation or simple script -->
+    <script>
+        // Simple Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
